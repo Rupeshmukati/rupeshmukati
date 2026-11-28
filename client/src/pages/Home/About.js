@@ -6,6 +6,18 @@ function About() {
   const { about } = portfolioData || {};
   const { skills = [], lottieURL, description1, description2 } = about || {};
 
+  const highlightText = (text) => {
+    return text.replace(
+      /i-engage/g,
+      `<a 
+      href="https://www.i-engage.in/" 
+      target="_blank" 
+      rel="noopener noreferrer" 
+      class="highlight"
+    >i-engage</a>`,
+    );
+  };
+
   return (
     <section className="about_section" id="about" aria-labelledby="about-title">
       {/* Section Title */}
@@ -35,9 +47,12 @@ function About() {
             </p>
           )}
           {description2 && (
-            <p className="text-white max-w-[900px] text-sm sm:text-base leading-relaxed mb-0">
-              {description2}
-            </p>
+            <p
+              className="text-white max-w-[900px] text-sm sm:text-base leading-relaxed mb-0"
+              dangerouslySetInnerHTML={{
+                __html: highlightText(description2),
+              }}
+            ></p>
           )}
         </div>
       </div>

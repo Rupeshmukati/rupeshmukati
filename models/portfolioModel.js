@@ -26,16 +26,45 @@ const experienceSchema = new mongoose.Schema({
 const projectsSchema = new mongoose.Schema({
   title: { type: String, required: true, trim: true },
   description: { type: String, required: true, trim: true },
-  image: { type: String, required: true, trim: true },
-  link: { type: String, required: true, trim: true },
+  image: { type: String, required: false, trim: true, default: "" },
+  link: { type: String, required: false, trim: true, default: "" },
   technologies: { type: [String], required: true },
+  category: {
+    type: String,
+    enum: [
+      "Real Estate",
+      "Education",
+      "Healthcare",
+      "E-commerce & Retail",
+      "Hospitality & Food",
+      "Technology & Digital",
+      "Industrial & Manufacturing",
+      "Sports & Fitness",
+      "Professional Services",
+      "Creative & Media",
+      "Government & Community",
+      "Business & Services",
+    ],
+    default: "Business & Services",
+    trim: true,
+  },
 });
 
 const coursesSchema = new mongoose.Schema({
   title: { type: String, required: true, trim: true },
   description: { type: String, required: true, trim: true },
-  image: { type: String, required: true, trim: true },
-  link: { type: String, required: true, trim: true },
+  image: { type: String, required: false, trim: true, default: "" },
+  link: { type: String, required: false, trim: true, default: "" },
+  category: {
+    type: String,
+    enum: [
+      "Frontend Development",
+      "Backend Development",
+      "Web Foundations",
+    ],
+    default: "Web Foundations",
+    trim: true,
+  },
 });
 
 const contactSchema = new mongoose.Schema({

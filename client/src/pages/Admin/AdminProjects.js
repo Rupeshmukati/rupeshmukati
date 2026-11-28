@@ -1,11 +1,23 @@
 import React, { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { Form, Input, Button, Modal, message, Popconfirm, Upload } from "antd";
+import {
+  Form,
+  Input,
+  Button,
+  Modal,
+  message,
+  Popconfirm,
+  Upload,
+  Select,
+} from "antd";
 import { UploadOutlined } from "@ant-design/icons";
 import { HideLoading, ReloadData, ShowLoading } from "../../redux/rootSlice";
 import axios from "axios";
-
-const BASE_URL = "/uploads/projects/";
+import {
+  DEFAULT_PROJECT_CATEGORY,
+  projectCategories,
+} from "../../resources/projectCategories";
+import { getProjectImageUrl } from "../../resources/projectMedia";
 
 function AdminProjects() {
   const dispatch = useDispatch();
@@ -25,6 +37,10 @@ function AdminProjects() {
         description: selectedItemForEdit.description,
         link: selectedItemForEdit.link,
         technologies: selectedItemForEdit.technologies?.join(", "),
+        category: selectedItemForEdit.category || DEFAULT_PROJECT_CATEGORY,
+        imageUrl: /^https?:\/\//i.test(selectedItemForEdit.image || "")
+          ? selectedItemForEdit.image
+          : "",
       });
 
       setFileList(
@@ -34,13 +50,14 @@ function AdminProjects() {
                 uid: "-1",
                 name: selectedItemForEdit.image,
                 status: "done",
-                url: BASE_URL + selectedItemForEdit.image,
+                url: getProjectImageUrl(selectedItemForEdit.image),
               },
             ]
           : [],
       );
     } else {
       form.resetFields();
+      form.setFieldsValue({ category: DEFAULT_PROJECT_CATEGORY });
       setFileList([]);
     }
   }, [selectedItemForEdit, form]);
@@ -54,6 +71,10 @@ function AdminProjects() {
       formData.append("description", values.description);
       formData.append("link", values.link || "");
       formData.append(
+        "category",
+        values.category || DEFAULT_PROJECT_CATEGORY,
+      );
+      formData.append(
         "technologies",
         JSON.stringify(
           values.technologies
@@ -61,6 +82,9 @@ function AdminProjects() {
             : [],
         ),
       );
+      if (values.imageUrl) {
+        formData.append("imageUrl", values.imageUrl);
+      }
 
       if (fileList[0]?.originFileObj) {
         formData.append("image", fileList[0].originFileObj);
@@ -159,10 +183,13 @@ function AdminProjects() {
             </div>
 
             <p className="font-semibold mb-3 pt-4">{item.title}</p>
+            <p className="mb-3 inline-flex w-fit rounded-full bg-emerald-100 px-3 py-1 text-xs font-medium text-emerald-800">
+              {item.category || DEFAULT_PROJECT_CATEGORY}
+            </p>
             <img
               src={
-                item.image
-                  ? BASE_URL + item.image
+                getProjectImageUrl(item.image)
+                  ? getProjectImageUrl(item.image)
                   : "https://placehold.co/600x400?text=No+Image"
               }
               alt={item.title}
@@ -192,6 +219,19 @@ function AdminProjects() {
             <Input placeholder="Project Title" />
           </Form.Item>
 
+          <Form.Item
+            name="category"
+            label="Project Category"
+            rules={[{ required: true, message: "Please choose a category" }]}
+          >
+            <Select
+              options={projectCategories.map((category) => ({
+                value: category,
+                label: category,
+              }))}
+            />
+          </Form.Item>
+
           {/* ✅ Upload Image */}
           <Form.Item label="Project Image">
             <Upload
@@ -203,6 +243,14 @@ function AdminProjects() {
             >
               <Button icon={<UploadOutlined />}>Upload Image</Button>
             </Upload>
+          </Form.Item>
+
+          <Form.Item
+            name="imageUrl"
+            label="Official Project Image URL"
+            extra="Optional: use an image URL published by the project website. Uploaded images take priority."
+          >
+            <Input placeholder="https://project-site.com/path/to/image.jpg" />
           </Form.Item>
 
           <Form.Item

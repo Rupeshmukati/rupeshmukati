@@ -189,14 +189,23 @@ router.post("/delete-experience", async (req, res) => {
 //* ADD Project
 router.post("/add-project", upload.single("image"), async (req, res) => {
   try {
-    const { title, description, link, technologies } = req.body;
+    const { title, description, link, technologies, category, imageUrl } =
+      req.body;
+    const externalImage = imageUrl ? new URL(imageUrl) : null;
+    if (externalImage && !["http:", "https:"].includes(externalImage.protocol)) {
+      return res.status(400).send({
+        success: false,
+        message: "Project image URL must use HTTP or HTTPS",
+      });
+    }
 
     const project = new Project({
       title,
       description,
       link,
       technologies: technologies ? JSON.parse(technologies) : [],
-      image: req.file ? req.file.filename : "",
+      image: req.file ? req.file.filename : externalImage?.href || "",
+      category: category || "Business & Services",
     });
 
     await project.save();
@@ -217,23 +226,40 @@ router.post("/add-project", upload.single("image"), async (req, res) => {
 //* UPDATE Project
 router.post("/update-project", upload.single("image"), async (req, res) => {
   try {
-    const { title, description, link, technologies, _id } = req.body;
+    const {
+      title,
+      description,
+      link,
+      technologies,
+      category,
+      imageUrl,
+      _id,
+    } = req.body;
+    const externalImage = imageUrl ? new URL(imageUrl) : null;
+    if (externalImage && !["http:", "https:"].includes(externalImage.protocol)) {
+      return res.status(400).send({
+        success: false,
+        message: "Project image URL must use HTTP or HTTPS",
+      });
+    }
 
     const updateData = {
       title,
       description,
       link,
       technologies: technologies ? JSON.parse(technologies) : [],
-      image: "", // ✅ Default empty string
+      category: category || "Business & Services",
     };
 
-    // ✅ Agar nayi image upload hui
     if (req.file) {
       updateData.image = req.file.filename;
+    } else if (externalImage) {
+      updateData.image = externalImage.href;
     }
 
     const project = await Project.findOneAndUpdate({ _id }, updateData, {
       new: true,
+      runValidators: true,
     });
 
     res.status(200).send({
@@ -266,13 +292,14 @@ router.post("/delete-project", async (req, res) => {
 //* ADD Course
 router.post("/add-course", upload.single("image"), async (req, res) => {
   try {
-    const { title, description, link } = req.body;
+    const { title, description, link, category } = req.body;
 
     const course = new Course({
       title,
       description,
       link,
       image: req.file ? req.file.filename : "",
+      category,
     });
 
     await course.save();
@@ -289,22 +316,22 @@ router.post("/add-course", upload.single("image"), async (req, res) => {
 //* Update Course
 router.post("/update-course", upload.single("image"), async (req, res) => {
   try {
-    const { title, description, link, _id } = req.body;
+    const { title, description, link, category, _id } = req.body;
 
     const updateData = {
       title,
       description,
       link,
-      image: "", // ✅ Default empty string
+      category: category || "Web Foundations",
     };
 
-    // ✅ Agar nayi image upload hui
     if (req.file) {
       updateData.image = req.file.filename;
     }
 
     const course = await Course.findOneAndUpdate({ _id }, updateData, {
       new: true,
+      runValidators: true,
     });
 
     res.status(200).send({
@@ -338,8 +365,8 @@ router.post("/admin-login", async (req, res) => {
       username: req.body.username,
       password: req.body.password,
     });
-    user.password = "";
     if (user) {
+      user.password = "";
       res.status(200).send({
         data: user,
         success: true,

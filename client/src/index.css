@@ -10,6 +10,14 @@
   line-height: normal;
 }
 
+.highlight {
+  background-color: #AE4A84; /* sky-400 */
+  color: #FFFFFF; /* white */
+  padding: 1px 5px;
+  cursor: pointer;
+  border-radius: 5px;;
+}
+
 
 /* ===============================
    GLOBAL VARIABLES
@@ -67,6 +75,92 @@
 
 .footer_section {
   background: var(--primary);
+}
+
+.portfolio-motion-background {
+  position: fixed;
+  z-index: 0;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  contain: strict;
+}
+
+.portfolio-motion-orb {
+  position: absolute;
+  display: block;
+  width: min(38vw, 34rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  opacity: 0.18;
+  filter: blur(85px);
+  will-change: transform;
+}
+
+.portfolio-motion-orb--teal {
+  top: 8%;
+  left: -12%;
+  background: radial-gradient(circle, rgba(84, 214, 187, 0.8), transparent 68%);
+  animation: portfolio-drift-teal 34s ease-in-out infinite alternate;
+}
+
+.portfolio-motion-orb--orange {
+  top: 38%;
+  right: -14%;
+  background: radial-gradient(circle, rgba(249, 115, 22, 0.62), transparent 68%);
+  animation: portfolio-drift-orange 40s ease-in-out infinite alternate;
+}
+
+.portfolio-motion-orb--blue {
+  bottom: -34%;
+  left: 34%;
+  background: radial-gradient(circle, rgba(42, 105, 163, 0.7), transparent 68%);
+  animation: portfolio-drift-blue 46s ease-in-out infinite alternate;
+}
+
+@keyframes portfolio-drift-teal {
+  from {
+    transform: translate3d(0, 0, 0) scale(0.9);
+  }
+
+  to {
+    transform: translate3d(14vw, 10vh, 0) scale(1.08);
+  }
+}
+
+@keyframes portfolio-drift-orange {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+
+  to {
+    transform: translate3d(-12vw, -8vh, 0) scale(0.88);
+  }
+}
+
+@keyframes portfolio-drift-blue {
+  from {
+    transform: translate3d(0, 0, 0) scale(0.92);
+  }
+
+  to {
+    transform: translate3d(-10vw, -12vh, 0) scale(1.06);
+  }
+}
+
+@media (max-width: 640px) {
+  .portfolio-motion-orb {
+    width: 70vw;
+    opacity: 0.14;
+    filter: blur(65px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portfolio-motion-orb {
+    animation: none;
+    will-change: auto;
+  }
 }
 
 

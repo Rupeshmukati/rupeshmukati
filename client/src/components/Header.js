@@ -29,7 +29,16 @@ const Header = () => {
     }
   };
 
-  const menuItems = ["about", "experience", "projects", "courses", "contact"];
+  const menuItems = [
+    { id: "about", label: "About" },
+    { id: "experience", label: "Experience" },
+    { id: "projects", label: "Projects" },
+    { id: "why-choose", label: "Why Choose Me" },
+    { id: "reviews", label: "Reviews" },
+    { id: "courses", label: "Courses" },
+    { id: "faq", label: "FAQ" },
+    { id: "contact", label: "Contact" },
+  ];
 
   return (
     <>
@@ -51,15 +60,15 @@ const Header = () => {
           </a>
 
           {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center gap-8 text-sm">
+          <nav className="hidden lg:flex items-center gap-4 text-xs">
             {menuItems.map((item) => (
               <button
-                key={item}
-                onClick={() => scrollToSection(item)}
-                className="text-gray-300 hover:text-emerald-400 transition capitalize"
-                aria-label={`Go to ${item} section`}
+                key={item.id}
+                onClick={() => scrollToSection(item.id)}
+                className="whitespace-nowrap text-gray-300 hover:text-emerald-400 transition"
+                aria-label={`Go to ${item.label} section`}
               >
-                {item}
+                {item.label}
               </button>
             ))}
           </nav>
@@ -110,7 +119,7 @@ const Header = () => {
 
           {/* Mobile Menu Toggle */}
           <button
-            className="md:hidden text-white text-xl"
+            className="lg:hidden text-white text-xl"
             onClick={() => setMenuOpen(true)}
             aria-label="Open menu"
           >
@@ -142,12 +151,12 @@ const Header = () => {
         <div className="px-6 space-y-4">
           {menuItems.map((item) => (
             <button
-              key={item}
-              onClick={() => scrollToSection(item)}
+              key={item.id}
+              onClick={() => scrollToSection(item.id)}
               className="block w-full text-left text-gray-900 hover:text-black hover:font-medium transition capitalize text-sm"
-              aria-label={`Go to ${item} section`}
+              aria-label={`Go to ${item.label} section`}
             >
-              {item}
+              {item.label}
             </button>
           ))}
         </div>
@@ -156,7 +165,7 @@ const Header = () => {
       {/* Backdrop */}
       {menuOpen && (
         <div
-          className="fixed inset-0 bg-black/50 z-40 md:hidden"
+          className="fixed inset-0 bg-black/50 z-40 lg:hidden"
           onClick={() => setMenuOpen(false)}
         ></div>
       )}

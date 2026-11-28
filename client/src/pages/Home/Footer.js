@@ -7,7 +7,7 @@ function Footer() {
   const lastName = portfolioData?.intro?.lastName || "";
 
   return (
-    <footer className="pt-6 pb-3 sm:pb-6 footer_section" role="contentinfo">
+    <footer className="pt-6 pb-3 sm:pb-6" role="contentinfo">
       {/* Divider */}
       <hr className="h-[1px] w-full bg-gray-700 border-none" />
 

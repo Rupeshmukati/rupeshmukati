@@ -1,6 +1,10 @@
 import React, { useState } from "react";
 import SectionTitle from "../../components/SectionTitle";
 import { useSelector } from "react-redux";
+import {
+  getCourseCategory,
+  getCourseCover,
+} from "../../resources/courseCategories";
 
 const BASE_URL = "/uploads/courses/";
 
@@ -15,7 +19,7 @@ function Courses() {
 
   const imageSrc = selectedCourse.image
     ? BASE_URL + selectedCourse.image
-    : "https://placehold.co/600x400?text=No+Image";
+    : getCourseCover(getCourseCategory(selectedCourse));
 
   const CourseImage = (
     <img
@@ -31,7 +35,11 @@ function Courses() {
       id="courses"
       aria-labelledby="courses-title"
     >
-      <SectionTitle title="My Courses" id="courses-title" />
+      <SectionTitle title="Courses I’ve Completed" id="courses-title" />
+      <p className="mb-6 max-w-3xl text-sm leading-6 text-white/70 sm:text-base">
+        A selection of courses I’ve completed as part of my ongoing web
+        development learning.
+      </p>
 
       <div className="flex flex-col md:flex-row sm:pb-10 gap-6 md:gap-10">
         {/* Left Side – Course List */}
@@ -43,7 +51,7 @@ function Courses() {
             <button
               key={index}
               onClick={() => setSelectedItemIndex(index)}
-              className={`text-lg sm:text-xl px-4 py-2 mb-0 sm:py-3 transition
+              className={`text-base sm:text-lg px-4 py-2 mb-0 sm:py-3 transition
                   ${
                     selectedItemIndex === index
                       ? "text-tertiary border-l-4 border-tertiary bg-[#1a7f5a5f] sm:-ml-[2px] -ml-[0px] text-left"
@@ -78,6 +86,9 @@ function Courses() {
             <h2 className="text-xl sm:text-2xl text-secondary font-semibold mb-0">
               {selectedCourse.title}
             </h2>
+            <p className="mb-1 text-sm font-medium text-tertiary">
+              {getCourseCategory(selectedCourse)}
+            </p>
 
             {selectedCourse.description && (
               <p className="max-w-[600px] text-white text-sm sm:text-base leading-relaxed mb-0">

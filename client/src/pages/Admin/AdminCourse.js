@@ -1,9 +1,23 @@
 import React, { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { Form, Input, Button, Modal, message, Popconfirm, Upload } from "antd";
+import {
+  Form,
+  Input,
+  Button,
+  Modal,
+  message,
+  Popconfirm,
+  Upload,
+  Select,
+} from "antd";
 import { UploadOutlined } from "@ant-design/icons";
 import { HideLoading, ReloadData, ShowLoading } from "../../redux/rootSlice";
 import axios from "axios";
+import {
+  courseCategories,
+  getCourseCategory,
+  getCourseCover,
+} from "../../resources/courseCategories";
 
 const BASE_URL = "/uploads/courses/";
 
@@ -24,6 +38,7 @@ function AdminCourses() {
         title: selectedItemForEdit.title,
         description: selectedItemForEdit.description,
         link: selectedItemForEdit.link,
+        category: getCourseCategory(selectedItemForEdit),
       });
 
       setFileList(
@@ -40,6 +55,7 @@ function AdminCourses() {
       );
     } else {
       form.resetFields();
+      form.setFieldsValue({ category: courseCategories[2] });
       setFileList([]);
     }
   }, [selectedItemForEdit, form]);
@@ -51,6 +67,7 @@ function AdminCourses() {
       formData.append("title", values.title);
       formData.append("description", values.description);
       formData.append("link", values.link || "");
+      formData.append("category", values.category);
 
       if (fileList[0]?.originFileObj) {
         formData.append("image", fileList[0].originFileObj);
@@ -159,7 +176,7 @@ function AdminCourses() {
               src={
                 course.image
                   ? BASE_URL + course.image
-                  : "https://placehold.co/600x400?text=No+Image"
+                  : getCourseCover(getCourseCategory(course))
               }
               alt={course.title}
               className="w-full rounded"
@@ -188,6 +205,19 @@ function AdminCourses() {
             rules={[{ required: true }]}
           >
             <Input placeholder="Course Name" />
+          </Form.Item>
+
+          <Form.Item
+            name="category"
+            label="Learning Area"
+            rules={[{ required: true }]}
+          >
+            <Select
+              options={courseCategories.map((category) => ({
+                value: category,
+                label: category,
+              }))}
+            />
           </Form.Item>
 
           {/* ✅ Upload Image */}
