@@ -28,6 +28,17 @@ const {
 
 const User = require("../models/userModel");
 const upload = require("../middlewares/upload"); // Aapka middleware
+const escapeHtml = (value) =>
+  String(value ?? "").replace(/[&<>"']/g, (character) => {
+    const entities = {
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;",
+    };
+    return entities[character];
+  });
 
 //* get all portfolio data
 router.get("/get-portfolio-data", async (req, res) => {
@@ -404,7 +415,7 @@ router.post("/add-enquiry", async (req, res) => {
       from: `"Portfolio Enquiry" <${process.env.EMAIL_USER}>`,
       to: process.env.EMAIL_USER,
       replyTo: email,
-      subject: `🚀 New Project Enquiry from ${name}`,
+      subject: `🚀 New Project Enquiry from ${String(name).replace(/[\r\n]/g, " ")}`,
       html: `
         <div style="font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; max-width: 600px; margin: auto; border: 1px solid #e0e0e0; border-radius: 10px; overflow: hidden;">
           <div style="background-color: #1a237e; color: white; padding: 20px; text-align: center;">
@@ -414,16 +425,16 @@ router.post("/add-enquiry", async (req, res) => {
           <div style="padding: 30px; background-color: #ffffff;">
             <p style="color: #555; font-size: 16px;">Hello <b>Rupesh</b>, you have a new project enquiry from your portfolio website.</p>
             <table style="width: 100%; border-collapse: collapse; margin: 20px 0;">
-              <tr><td style="padding: 10px 0; border-bottom: 1px solid #eee; color: #888;">Name</td><td style="padding: 10px 0; border-bottom: 1px solid #eee; font-weight: bold;">${name}</td></tr>
-              <tr><td style="padding: 10px 0; border-bottom: 1px solid #eee; color: #888;">Email</td><td style="padding: 10px 0; border-bottom: 1px solid #eee; color: #1a73e8;">${email}</td></tr>
-              <tr><td style="padding: 10px 0; border-bottom: 1px solid #eee; color: #888;">Phone</td><td style="padding: 10px 0; border-bottom: 1px solid #eee;">${phone || "N/A"}</td></tr>
+              <tr><td style="padding: 10px 0; border-bottom: 1px solid #eee; color: #888;">Name</td><td style="padding: 10px 0; border-bottom: 1px solid #eee; font-weight: bold;">${escapeHtml(name)}</td></tr>
+              <tr><td style="padding: 10px 0; border-bottom: 1px solid #eee; color: #888;">Email</td><td style="padding: 10px 0; border-bottom: 1px solid #eee; color: #1a73e8;">${escapeHtml(email)}</td></tr>
+              <tr><td style="padding: 10px 0; border-bottom: 1px solid #eee; color: #888;">Phone</td><td style="padding: 10px 0; border-bottom: 1px solid #eee;">${escapeHtml(phone || "N/A")}</td></tr>
             </table>
             <div style="background-color: #f5f5f5; padding: 20px; border-left: 4px solid #1a237e;">
               <h4 style="margin: 0 0 10px 0; color: #1a237e;">Project Details:</h4>
-              <p style="margin: 0; color: #444; line-height: 1.6;">${projectDetails}</p>
+              <p style="margin: 0; color: #444; line-height: 1.6;">${escapeHtml(projectDetails)}</p>
             </div>
             <div style="margin-top: 30px; text-align: center;">
-              <a href="mailto:${email}" style="background-color: #1a237e; color: white; padding: 12px 25px; text-decoration: none; border-radius: 5px; font-weight: bold; display: inline-block;">Reply to Client</a>
+              <a href="mailto:${encodeURIComponent(String(email))}" style="background-color: #1a237e; color: white; padding: 12px 25px; text-decoration: none; border-radius: 5px; font-weight: bold; display: inline-block;">Reply to Client</a>
             </div>
           </div>
           <div style="background-color: #f1f1f1; color: #888; padding: 15px; text-align: center; font-size: 12px;">

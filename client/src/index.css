@@ -196,6 +196,31 @@
   }
 }
 
+.contact_section .ant-form-item-label > label {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.contact-submit-button.ant-btn-primary {
+  height: 42px;
+  padding-inline: 18px;
+  border-color: var(--tertiary) !important;
+  background: var(--tertiary) !important;
+  color: var(--primary) !important;
+  font-weight: 600;
+  box-shadow: none;
+}
+
+.contact-submit-button.ant-btn-primary:not(:disabled):hover {
+  border-color: #ffffff !important;
+  background: #ffffff !important;
+  color: var(--primary) !important;
+}
+
+.contact-submit-button.ant-btn-primary:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 3px;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .review-slider-track {
     transition: none;

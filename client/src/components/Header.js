@@ -1,5 +1,6 @@
 import { useSelector } from "react-redux";
 import { useState, useEffect } from "react";
+import { RESUME_DOWNLOAD_URL } from "../resources/siteLinks";
 
 const Header = () => {
   const { portfolioData } = useSelector((state) => state.root);
@@ -8,7 +9,6 @@ const Header = () => {
 
   const [menuOpen, setMenuOpen] = useState(false);
   const [isSticky, setIsSticky] = useState(false);
-
   const hasAnySocial = !!(whatsapp || instagram || linkedin || emailid);
 
   // Sticky header on scroll
@@ -86,7 +86,6 @@ const Header = () => {
                   <i className="ri-whatsapp-line text-gray-400 hover:text-emerald-400"></i>
                 </a>
               )}
-
               {linkedin && (
                 <a
                   href={linkedin}
@@ -97,7 +96,6 @@ const Header = () => {
                   <i className="ri-linkedin-box-line text-gray-400 hover:text-emerald-400"></i>
                 </a>
               )}
-
               {instagram && (
                 <a
                   href={instagram}
@@ -108,7 +106,6 @@ const Header = () => {
                   <i className="ri-instagram-line text-gray-400 hover:text-emerald-400"></i>
                 </a>
               )}
-
               {emailid && (
                 <a href={`mailto:${emailid}`} aria-label="Send email">
                   <i className="ri-mail-line text-gray-400 hover:text-emerald-400"></i>
@@ -116,6 +113,14 @@ const Header = () => {
               )}
             </div>
           )}
+          <a
+            href={RESUME_DOWNLOAD_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hidden rounded-md border border-tertiary px-3 py-2 text-xs font-semibold text-tertiary transition hover:bg-tertiary hover:text-primary sm:inline-flex"
+          >
+            Download Resume
+          </a>
 
           {/* Mobile Menu Toggle */}
           <button
@@ -159,6 +164,14 @@ const Header = () => {
               {item.label}
             </button>
           ))}
+          <a
+            href={RESUME_DOWNLOAD_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="block rounded-md border border-primary px-3 py-2 text-center text-sm font-semibold text-primary"
+          >
+            Download Resume
+          </a>
         </div>
       </div>
 

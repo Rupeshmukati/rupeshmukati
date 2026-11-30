@@ -1,4 +1,5 @@
 import { useSelector } from "react-redux";
+import { RESUME_DOWNLOAD_URL } from "../../resources/siteLinks";
 
 function Footer() {
   const { portfolioData } = useSelector((state) => state.root);
@@ -23,6 +24,17 @@ function Footer() {
             </span>
           </p>
         ) : null}
+      </div>
+
+      <div className="mt-5 flex flex-wrap items-center justify-center gap-5">
+        <a
+          href={RESUME_DOWNLOAD_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-sm font-semibold text-tertiary hover:text-white"
+        >
+          Download Resume
+        </a>
       </div>
     </footer>
   );

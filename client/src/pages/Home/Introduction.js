@@ -3,12 +3,14 @@ import { useSelector, useDispatch } from "react-redux";
 import { Form, Input, Button, Modal, message } from "antd";
 import axios from "axios";
 import { ShowLoading, HideLoading } from "../../redux/rootSlice";
+import { RESUME_DOWNLOAD_URL } from "../../resources/siteLinks";
 
 function Introduction() {
   const dispatch = useDispatch();
   const { portfolioData } = useSelector((state) => state.root);
   const { intro } = portfolioData || {};
-  const { firstName, lastName, welcomeText, description, caption, image } =  intro || {};
+  const { firstName, lastName, welcomeText, description, caption, image } =
+    intro || {};
   const [open, setOpen] = useState(false);
 
   const onFinish = async (values) => {
@@ -61,12 +63,22 @@ function Introduction() {
             </p>
           )}
 
-          <button
-            onClick={() => setOpen(true)}
-            className="hover:bg-secondary border border-tertiary text-tertiary px-6 sm:px-10 py-2 sm:py-3 rounded-md text-sm sm:text-base"
-          >
-            Contact Me
-          </button>
+          <div className="flex flex-wrap justify-center gap-3 md:justify-start">
+            <button
+              onClick={() => setOpen(true)}
+              className="hover:bg-secondary border border-tertiary text-tertiary px-6 sm:px-10 py-2 sm:py-3 rounded-md text-sm sm:text-base"
+            >
+              Contact Me
+            </button>
+            <a
+              href={RESUME_DOWNLOAD_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center rounded-md border border-white/35 px-6 sm:px-8 py-2 sm:py-3 text-sm sm:text-base text-white transition hover:border-tertiary hover:text-tertiary"
+            >
+              Download Resume
+            </a>
+          </div>
         </div>
 
         {/* RIGHT: Profile Image */}
