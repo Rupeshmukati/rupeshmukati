@@ -3,49 +3,49 @@ import SectionTitle from "../../components/SectionTitle";
 
 const questions = [
   {
-    question: "What kind of web development work do you do?",
+    question: "What is your core technical stack and area of expertise?",
     answer:
-      "I work on full-stack web applications and responsive websites, including React and Node.js projects, WordPress development, and improvements to existing sites.",
+      "I specialize in full-stack web engineering with a strong focus on JavaScript/TypeScript, React, Node.js, and modern frontend architectures. My expertise spans building scalable SaaS interfaces, RESTful APIs, and responsive, high-performance web applications.",
   },
   {
-    question: "Which technologies do you work with?",
+    question: "How do you approach system architecture and code scalability?",
     answer:
-      "My experience includes JavaScript, React, Node.js, Express, MongoDB, WordPress, PHP, MySQL, HTML, CSS, Tailwind CSS, Next.js, REST APIs, jQuery, and WooCommerce.",
+      "I prioritize modular design, clean separation of concerns, and reusable component patterns. Before writing code, I focus on data flow, state management, and performance bottlenecks so the application remains maintainable as features and traffic grow.",
   },
   {
-    question: "Can you work on an existing WordPress website?",
+    question: "What is your experience working in agile, cross-functional teams?",
     answer:
-      "Yes. My WordPress experience includes building and maintaining commercial websites, customizing themes, implementing responsive interfaces, and resolving website issues.",
+      "I have extensive experience collaborating with product managers, UI/UX designers, and fellow engineers in agile environments. I actively participate in sprint planning, code reviews, and technical discussions to ensure business goals translate smoothly into production releases.",
   },
   {
-    question: "How do I get started on a project?",
+    question: "How do you leverage AI and automation in your development workflow?",
     answer:
-      "Use the contact form or the contact details on this page. Sharing your goals, required features, preferred timeline, and any design references will help us discuss the right next steps.",
+      "I integrate AI-assisted coding tools, prompt engineering, and automated workflows into my daily process for rapid prototyping, writing unit tests, debugging, and refactoring—allowing me to ship cleaner, well-documented code faster.",
   },
   {
-    question: "Do you use AI tools in your development workflow?",
+    question: "What types of products or platforms have you built?",
     answer:
-      "I explore AI-assisted development, prompt engineering, and workflow automation to support productivity. I review the output and use engineering judgment rather than relying on generated code blindly.",
+      "Over the past 8+ years, I have delivered multi-tenant SaaS dashboards, custom enterprise portals, high-conversion web platforms, and API-driven applications across industries like real estate, hospitality, biotech, and manufacturing.",
   },
   {
-    question: "What is your workflow when taking on a project?",
+    question: "How do you ensure application performance, security, and quality?",
     answer:
-      "I start by understanding your goals, audience, requirements, and timeline. Then we agree on the scope, milestones, and payment schedule before work begins. I share progress during development, gather feedback, refine the work, and finish with testing and handover.",
+      "I follow best practices including lazy loading, bundle optimization, secure authentication flows, and thorough cross-browser testing. Consistent code reviews and CI/CD pipelines help maintain stability across every deployment.",
   },
   {
-    question: "How do you ensure client satisfaction?",
+    question: "Are you open to full-time remote roles and relocation?",
     answer:
-      "I clarify expectations early, keep communication open, share progress at agreed milestones, and use your feedback to refine the work. If you remain dissatisfied with the final output after I have had an opportunity to address your feedback, I provide a full refund.",
+      "Yes, I am actively exploring Senior Software Developer roles (remote or hybrid) where I can contribute to high-impact SaaS products, take ownership of complex features, and grow with a strong engineering team.",
   },
   {
-    question: "What are your payment terms?",
+    question: "Do you have experience mentoring junior developers?",
     answer:
-      "Projects start with a deposit, followed by payments at agreed milestones. We will confirm the milestone plan and payment amounts together before work begins.",
+      "Yes—technical mentorship has been a core part of my career. Having taught web development and guided junior engineers through code reviews and architecture decisions, I enjoy helping teams level up their engineering standards.",
   },
 ];
 
 function FAQ() {
-  const [openQuestion, setOpenQuestion] = useState(0);
+  const [openQuestion, setOpenQuestion] = useState(-1);
   const splitIndex = Math.ceil(questions.length / 2);
   const questionColumns = [
     questions.slice(0, splitIndex),
@@ -56,7 +56,7 @@ function FAQ() {
     <section id="faq" aria-labelledby="faq-title" className="py-2">
       <SectionTitle title="Frequently Asked Questions" id="faq-title" />
 
-      <div className="mx-auto mb-10 grid max-w-6xl grid-cols-1 items-start gap-3 md:grid-cols-2 md:gap-5">
+      <div className="mb-10 grid grid-cols-1 items-start gap-3 md:grid-cols-2 md:gap-5">
         {questionColumns.map((column, columnIndex) => {
           const firstQuestionIndex =
             columnIndex === 0 ? 0 : splitIndex;

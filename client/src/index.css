@@ -163,6 +163,45 @@
   }
 }
 
+.review-slider-viewport {
+  width: 100%;
+  overflow: hidden;
+}
+
+.review-slider-track {
+  display: flex;
+  width: 100%;
+  gap: 16px;
+  transition: transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.review-slide-card {
+  min-height: 280px;
+}
+
+@media (max-width: 767px) {
+  .review-slide-card {
+    min-height: 220px;
+  }
+}
+
+@media (max-width: 479px) {
+  .review-slider-track {
+    gap: 12px;
+  }
+
+  .review-slide-card {
+    min-height: 210px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .review-slider-track {
+    transition: none;
+  }
+}
+
 
 /* ===============================
    BUTTON

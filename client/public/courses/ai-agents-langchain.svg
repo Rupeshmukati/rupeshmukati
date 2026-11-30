@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="48" y1="10" x2="564" y2="390" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#194D45"/>
+      <stop offset="1" stop-color="#0A192F"/>
+    </linearGradient>
+    <linearGradient id="link" x1="176" y1="204" x2="425" y2="204" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#54D6BB"/>
+      <stop offset="1" stop-color="#F97316"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="400" rx="28" fill="url(#bg)"/>
+  <circle cx="496" cy="84" r="105" fill="#54D6BB" fill-opacity=".08"/>
+  <circle cx="102" cy="336" r="115" fill="#F97316" fill-opacity=".07"/>
+  <path d="m206 201 78-49 75 49-75 50-78-50Zm78-49v99m75-50 67-41m-67 41 67 43" stroke="url(#link)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="206" cy="201" r="34" fill="#10283B" stroke="#54D6BB" stroke-width="5"/>
+  <circle cx="284" cy="152" r="34" fill="#10283B" stroke="#54D6BB" stroke-width="5"/>
+  <circle cx="359" cy="201" r="34" fill="#10283B" stroke="#54D6BB" stroke-width="5"/>
+  <circle cx="284" cy="251" r="34" fill="#10283B" stroke="#54D6BB" stroke-width="5"/>
+  <rect x="418" y="136" width="76" height="46" rx="15" fill="#10283B" stroke="#F97316" stroke-width="4"/>
+  <rect x="418" y="220" width="76" height="46" rx="15" fill="#10283B" stroke="#F97316" stroke-width="4"/>
+  <path d="M194 201h24m54-49h24m51 49h24m-75 50h24" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
+  <text x="456" y="165" fill="#F97316" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle">TOOL</text>
+  <text x="456" y="249" fill="#F97316" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle">API</text>
+  <text x="300" y="340" fill="#fff" font-family="Arial, sans-serif" font-size="24" font-weight="700" text-anchor="middle">AI AGENTS &amp; LANGCHAIN</text>
+</svg>

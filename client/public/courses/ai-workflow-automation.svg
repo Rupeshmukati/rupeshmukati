@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="40" y1="20" x2="560" y2="400" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#153D4B"/>
+      <stop offset="1" stop-color="#0A192F"/>
+    </linearGradient>
+    <linearGradient id="line" x1="144" y1="180" x2="456" y2="180" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#54D6BB"/>
+      <stop offset="1" stop-color="#F97316"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="400" rx="28" fill="url(#bg)"/>
+  <circle cx="488" cy="82" r="95" fill="#54D6BB" fill-opacity=".08"/>
+  <circle cx="100" cy="340" r="120" fill="#F97316" fill-opacity=".08"/>
+  <path d="M167 200h96m74 0h96" stroke="url(#line)" stroke-width="8" stroke-linecap="round"/>
+  <path d="m248 185 15 15-15 15m89-30-15 15 15 15" stroke="#54D6BB" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="76" y="151" width="92" height="98" rx="22" fill="#10283B" stroke="#54D6BB" stroke-width="4"/>
+  <path d="M105 183h34m-34 18h34m-34 18h22" stroke="#54D6BB" stroke-width="6" stroke-linecap="round"/>
+  <rect x="431" y="151" width="92" height="98" rx="22" fill="#10283B" stroke="#F97316" stroke-width="4"/>
+  <path d="M460 182h34m-34 19h34m-34 19h22" stroke="#F97316" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="300" cy="200" r="40" fill="#10283B" stroke="#54D6BB" stroke-width="4"/>
+  <path d="M300 177v46m-23-23h46" stroke="#54D6BB" stroke-width="7" stroke-linecap="round"/>
+  <text x="300" y="326" fill="#fff" font-family="Arial, sans-serif" font-size="24" font-weight="700" text-anchor="middle">AI WORKFLOW AUTOMATION</text>
+</svg>

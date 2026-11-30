@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="38" y1="20" x2="555" y2="380" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#553621"/>
+      <stop offset="1" stop-color="#0A192F"/>
+    </linearGradient>
+    <linearGradient id="spark" x1="187" y1="112" x2="416" y2="296" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F97316"/>
+      <stop offset="1" stop-color="#54D6BB"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="400" rx="28" fill="url(#bg)"/>
+  <circle cx="489" cy="83" r="105" fill="#F97316" fill-opacity=".09"/>
+  <circle cx="91" cy="330" r="115" fill="#54D6BB" fill-opacity=".07"/>
+  <rect x="103" y="83" width="394" height="233" rx="24" fill="#101D30" stroke="#FFFFFF" stroke-opacity=".15" stroke-width="2"/>
+  <path d="M140 123h94m-94 24h166m-166 24h118" stroke="#FFFFFF" stroke-opacity=".45" stroke-width="7" stroke-linecap="round"/>
+  <path d="M151 222h22m17 0h41m16 0h58m16 0h28" stroke="url(#spark)" stroke-width="8" stroke-linecap="round"/>
+  <path d="m364 200 11 22 24 3-18 17 5 24-22-12-21 12 4-24-17-17 24-3 10-22Z" fill="url(#spark)"/>
+  <rect x="140" y="257" width="87" height="30" rx="10" fill="#54D6BB" fill-opacity=".18"/>
+  <text x="184" y="277" fill="#54D6BB" font-family="Arial, sans-serif" font-size="13" font-weight="700" text-anchor="middle">PROMPT</text>
+  <text x="300" y="355" fill="#fff" font-family="Arial, sans-serif" font-size="22" font-weight="700" text-anchor="middle">PROMPT ENGINEERING &amp; AI DEV</text>
+</svg>

@@ -22,14 +22,14 @@ function Experiences() {
       <div className="flex flex-col md:flex-row sm:pb-10 pb-10 gap-6 md:gap-10">
         {/* Left Side – Period List */}
         <nav
-          className="flex md:flex-col gap-4 md:gap-8 w-full md:w-1/4 sm:border-l sm:border-[#135e4c82] flex-wrap"
+          className="flex md:flex-col gap-2 md:gap-3 w-full md:w-1/4 sm:border-l sm:border-[#135e4c82] flex-wrap"
           aria-label="Experience periods"
         >
           {experience.map((exp, index) => (
             <button
               key={index}
               onClick={() => setSelectedItemIndex(index)}
-              className={`text-lg sm:text-xl px-4 py-2 mb-0 sm:py-3 transition
+              className={`text-lg sm:text-xl px-4 py-1 mb-0 sm:py-2 transition
                   ${
                     selectedItemIndex === index
                       ? "text-tertiary border-l-4 border-tertiary bg-[#1a7f5a5f] sm:-ml-[2px] -ml-[0px] text-left"

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="40" y1="20" x2="560" y2="395" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#16415B"/>
+      <stop offset="1" stop-color="#0A192F"/>
+    </linearGradient>
+    <linearGradient id="chat" x1="154" y1="107" x2="447" y2="290" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#54D6BB"/>
+      <stop offset="1" stop-color="#6EA8FE"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="400" rx="28" fill="url(#bg)"/>
+  <circle cx="494" cy="82" r="108" fill="#6EA8FE" fill-opacity=".09"/>
+  <circle cx="94" cy="336" r="120" fill="#54D6BB" fill-opacity=".08"/>
+  <path d="M152 112h296a27 27 0 0 1 27 27v112a27 27 0 0 1-27 27H280l-64 43v-43h-64a27 27 0 0 1-27-27V139a27 27 0 0 1 27-27Z" fill="#101D30" stroke="url(#chat)" stroke-width="5" stroke-linejoin="round"/>
+  <circle cx="211" cy="195" r="13" fill="#54D6BB"/>
+  <circle cx="300" cy="195" r="13" fill="#54D6BB"/>
+  <circle cx="389" cy="195" r="13" fill="#54D6BB"/>
+  <path d="M178 235h104m36 0h103" stroke="#FFFFFF" stroke-opacity=".38" stroke-width="6" stroke-linecap="round"/>
+  <path d="M300 68v24m-12-12h24" stroke="#F97316" stroke-width="5" stroke-linecap="round"/>
+  <text x="300" y="355" fill="#fff" font-family="Arial, sans-serif" font-size="24" font-weight="700" text-anchor="middle">CUSTOM AI CHATBOTS</text>
+</svg>

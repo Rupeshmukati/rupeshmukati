@@ -61,7 +61,7 @@ function About() {
       {skills.length > 0 && (
         <div className="py-10 sm:py-10 sm:px-0">
           <h2 className="text-tertiary text-base sm:text-xl font-semibold">
-            Here are a few technologies I have been working with recently:
+            Technologies I have worked with:
           </h2>
 
           <ul className="flex flex-wrap gap-4 sm:gap-6 mt-4 sm:mt-6">
