@@ -48,6 +48,11 @@ const projectsSchema = new mongoose.Schema({
     default: "Business & Services",
     trim: true,
   },
+  imageBackground: {
+    type: String,
+    enum: ["auto", "dark", "light"],
+    default: "auto",
+  },
 });
 
 const coursesSchema = new mongoose.Schema({
@@ -89,6 +94,7 @@ const socialurlSchema = new mongoose.Schema({
     lowercase: true,
     match: [/^\S+@\S+\.\S+$/, "Invalid email"],
   },
+  instagram: { type: String, trim: true, default: "" },
   linkedin: { type: String, required: true, trim: true },
   whatsapp: { type: String, required: true, trim: true },
 });

@@ -3,10 +3,10 @@ import { Provider } from "react-redux";
 import { configureStore } from "@reduxjs/toolkit";
 import Header from "./Header";
 
-const renderHeader = () => {
+const renderHeader = (portfolioData = null) => {
   const store = configureStore({
     reducer: {
-      root: (state = { portfolioData: null }) => state,
+      root: (state = { portfolioData }) => state,
     },
   });
 
@@ -54,4 +54,40 @@ test("copies the current portfolio URL when native sharing is unavailable", asyn
 
   expect(writeText).toHaveBeenCalledWith(window.location.href);
   await waitFor(() => expect(screen.getByRole("status")).toHaveTextContent("Copied!"));
+});
+
+test("shows social icons only for configured URLs", () => {
+  renderHeader({
+    socialurl: {
+      whatsapp: "",
+      instagram: "https://instagram.com/example",
+      linkedin: "",
+      emailid: "",
+    },
+  });
+
+  expect(screen.getByRole("link", { name: "Instagram profile" })).toHaveAttribute(
+    "href",
+    "https://instagram.com/example",
+  );
+  fireEvent.click(screen.getByRole("button", { name: "Open menu" }));
+  expect(screen.getByRole("link", { name: "Instagram" })).toHaveAttribute(
+    "href",
+    "https://instagram.com/example",
+  );
+});
+
+test("does not render Instagram icons when its URL is blank", () => {
+  renderHeader({
+    socialurl: {
+      whatsapp: "",
+      instagram: "",
+      linkedin: "",
+      emailid: "",
+    },
+  });
+
+  expect(screen.queryByRole("link", { name: "Instagram profile" })).toBeNull();
+  fireEvent.click(screen.getByRole("button", { name: "Open menu" }));
+  expect(screen.queryByRole("link", { name: "Instagram" })).toBeNull();
 });

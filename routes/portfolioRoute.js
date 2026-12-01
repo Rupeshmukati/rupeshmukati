@@ -117,18 +117,27 @@ router.post("/update-contact", async (req, res) => {
 //* Update Social URLs
 router.post("/update-socialurl", async (req, res) => {
   try {
+    const { _id, ...updateData } = req.body;
     const socialurl = await Socialurl.findOneAndUpdate(
-      { _id: req.body._id },
-      req.body,
-      { new: true },
+      { _id },
+      updateData,
+      { new: true, runValidators: true },
     );
+
+    if (!socialurl) {
+      return res.status(404).send({
+        success: false,
+        message: "Social URLs not found",
+      });
+    }
+
     res.status(200).send({
       data: socialurl,
       success: true,
       message: "Social URLs Updated Successfully",
     });
   } catch (error) {
-    res.status(500).send(error);
+    res.status(500).send({ success: false, message: error.message });
   }
 });
 
@@ -200,8 +209,15 @@ router.post("/delete-experience", async (req, res) => {
 //* ADD Project
 router.post("/add-project", upload.single("image"), async (req, res) => {
   try {
-    const { title, description, link, technologies, category, imageUrl } =
-      req.body;
+    const {
+      title,
+      description,
+      link,
+      technologies,
+      category,
+      imageUrl,
+      imageBackground,
+    } = req.body;
     const externalImage = imageUrl ? new URL(imageUrl) : null;
     if (externalImage && !["http:", "https:"].includes(externalImage.protocol)) {
       return res.status(400).send({
@@ -217,6 +233,7 @@ router.post("/add-project", upload.single("image"), async (req, res) => {
       technologies: technologies ? JSON.parse(technologies) : [],
       image: req.file ? req.file.filename : externalImage?.href || "",
       category: category || "Business & Services",
+      imageBackground: imageBackground || "auto",
     });
 
     await project.save();
@@ -244,6 +261,7 @@ router.post("/update-project", upload.single("image"), async (req, res) => {
       technologies,
       category,
       imageUrl,
+      imageBackground,
       _id,
     } = req.body;
     const externalImage = imageUrl ? new URL(imageUrl) : null;
@@ -260,6 +278,7 @@ router.post("/update-project", upload.single("image"), async (req, res) => {
       link,
       technologies: technologies ? JSON.parse(technologies) : [],
       category: category || "Business & Services",
+      imageBackground: imageBackground || "auto",
     };
 
     if (req.file) {

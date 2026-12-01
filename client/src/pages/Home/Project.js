@@ -5,7 +5,11 @@ import {
   DEFAULT_PROJECT_CATEGORY,
   projectCategories,
 } from "../../resources/projectCategories";
-import { getProjectImageUrl, isProjectLogo } from "../../resources/projectMedia";
+import {
+  getProjectImageBackground,
+  getProjectImageUrl,
+  isProjectLogo,
+} from "../../resources/projectMedia";
 
 const PROJECTS_PER_PAGE = 9;
 const ALL_CATEGORIES = "All";
@@ -29,15 +33,13 @@ function ProjectThumbnail({ project }) {
   const [imageFailed, setImageFailed] = useState(false);
   const imageUrl = getProjectImageUrl(project.image);
   const isLogo = isProjectLogo(project.image);
-  const hasLightLogo = /white|light|inverse|negative/i.test(project.image || "");
   const imageClassName = isLogo
-    ? "h-full w-full object-contain p-8 transition duration-300 group-hover:scale-[1.03]"
-    : "h-full w-full object-cover transition duration-300 group-hover:scale-[1.03]";
-  const thumbnailBackground = isLogo
-    ? hasLightLogo
-      ? "bg-[#102b46]"
-      : "bg-slate-50"
-    : "bg-gradient-to-br from-[#102b46] to-[#0A192F]";
+    ? "h-full w-full object-contain p-8"
+    : "h-full w-full object-contain p-3";
+  const thumbnailBackground = getProjectImageBackground(
+    project.image,
+    project.imageBackground,
+  );
 
   return (
     <div

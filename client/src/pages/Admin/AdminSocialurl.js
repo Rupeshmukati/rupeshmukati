@@ -1,6 +1,10 @@
 import { Button, Form, Input, message } from "antd";
 import { useDispatch, useSelector } from "react-redux";
-import { ShowLoading, HideLoading } from "../../redux/rootSlice";
+import {
+  HideLoading,
+  setPortfolioData,
+  ShowLoading,
+} from "../../redux/rootSlice";
 import axios from "axios";
 
 
@@ -18,6 +22,12 @@ function AdminSocialurl() {
       });
 
       if (response.data.success) {
+        dispatch(
+          setPortfolioData({
+            ...portfolioData,
+            socialurl: response.data.data,
+          }),
+        );
         message.success(response.data.message);
       } else {
         message.error(response.data.message);

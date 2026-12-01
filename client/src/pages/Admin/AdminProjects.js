@@ -17,7 +17,10 @@ import {
   DEFAULT_PROJECT_CATEGORY,
   projectCategories,
 } from "../../resources/projectCategories";
-import { getProjectImageUrl } from "../../resources/projectMedia";
+import {
+  getProjectImageBackground,
+  getProjectImageUrl,
+} from "../../resources/projectMedia";
 
 function AdminProjects() {
   const dispatch = useDispatch();
@@ -38,6 +41,7 @@ function AdminProjects() {
         link: selectedItemForEdit.link,
         technologies: selectedItemForEdit.technologies?.join(", "),
         category: selectedItemForEdit.category || DEFAULT_PROJECT_CATEGORY,
+        imageBackground: selectedItemForEdit.imageBackground || "auto",
         imageUrl: /^https?:\/\//i.test(selectedItemForEdit.image || "")
           ? selectedItemForEdit.image
           : "",
@@ -57,7 +61,10 @@ function AdminProjects() {
       );
     } else {
       form.resetFields();
-      form.setFieldsValue({ category: DEFAULT_PROJECT_CATEGORY });
+      form.setFieldsValue({
+        category: DEFAULT_PROJECT_CATEGORY,
+        imageBackground: "auto",
+      });
       setFileList([]);
     }
   }, [selectedItemForEdit, form]);
@@ -74,6 +81,7 @@ function AdminProjects() {
         "category",
         values.category || DEFAULT_PROJECT_CATEGORY,
       );
+      formData.append("imageBackground", values.imageBackground || "auto");
       formData.append(
         "technologies",
         JSON.stringify(
@@ -186,15 +194,22 @@ function AdminProjects() {
             <p className="mb-3 inline-flex w-fit rounded-full bg-emerald-100 px-3 py-1 text-xs font-medium text-emerald-800">
               {item.category || DEFAULT_PROJECT_CATEGORY}
             </p>
-            <img
-              src={
-                getProjectImageUrl(item.image)
-                  ? getProjectImageUrl(item.image)
-                  : "https://placehold.co/600x400?text=No+Image"
-              }
-              alt={item.title}
-              className="w-full rounded"
-            />
+            <div
+              className={`flex h-40 items-center justify-center overflow-hidden rounded ${getProjectImageBackground(
+                item.image,
+                item.imageBackground,
+              )}`}
+            >
+              <img
+                src={
+                  getProjectImageUrl(item.image)
+                    ? getProjectImageUrl(item.image)
+                    : "https://placehold.co/600x400?text=No+Image"
+                }
+                alt={item.title}
+                className="h-full w-full object-contain p-2"
+              />
+            </div>
             <p className="text-sm mt-3">{item.description}</p>
           </div>
         ))}
@@ -251,6 +266,20 @@ function AdminProjects() {
             extra="Optional: use an image URL published by the project website. Uploaded images take priority."
           >
             <Input placeholder="https://project-site.com/path/to/image.jpg" />
+          </Form.Item>
+
+          <Form.Item
+            name="imageBackground"
+            label="Image Background"
+            extra="Auto detects known light logos; choose a background manually if needed."
+          >
+            <Select
+              options={[
+                { value: "auto", label: "Auto" },
+                { value: "dark", label: "Dark" },
+                { value: "light", label: "Light" },
+              ]}
+            />
           </Form.Item>
 
           <Form.Item
