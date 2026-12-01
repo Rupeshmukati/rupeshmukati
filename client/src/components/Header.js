@@ -9,6 +9,7 @@ const Header = () => {
 
   const [menuOpen, setMenuOpen] = useState(false);
   const [isSticky, setIsSticky] = useState(false);
+  const [shareStatus, setShareStatus] = useState("");
   const hasAnySocial = !!(whatsapp || instagram || linkedin || emailid);
 
   // Sticky header on scroll
@@ -45,6 +46,51 @@ const Header = () => {
       setMenuOpen(false);
     }
   };
+
+  const sharePortfolio = async () => {
+    const url = window.location.href;
+    setShareStatus("");
+
+    try {
+      if (navigator.share) {
+        await navigator.share({
+          title: document.title,
+          text: "Check out my portfolio",
+          url,
+        });
+        setShareStatus("Shared!");
+        return;
+      }
+
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(url);
+      } else {
+        const textArea = document.createElement("textarea");
+        textArea.value = url;
+        textArea.setAttribute("readonly", "");
+        textArea.style.position = "fixed";
+        textArea.style.opacity = "0";
+        document.body.appendChild(textArea);
+        textArea.select();
+        let copied;
+        try {
+          copied = document.execCommand("copy");
+        } finally {
+          textArea.remove();
+        }
+        if (!copied) throw new Error("Clipboard copy was not permitted.");
+      }
+
+      setShareStatus("Copied!");
+    } catch (error) {
+      if (error.name === "AbortError") return;
+      console.error("Unable to share portfolio URL:", error);
+      setShareStatus("Share failed");
+    }
+  };
+
+  const shareButtonClass =
+    "inline-flex items-center justify-center gap-2 rounded-md border border-white/20 px-3 py-2 text-xs font-semibold text-gray-200 transition hover:border-tertiary hover:text-tertiary";
 
   const menuItems = [
     { id: "about", label: "About", icon: "ri-user-line" },
@@ -130,6 +176,15 @@ const Header = () => {
               )}
             </div>
           )}
+          <button
+            type="button"
+            onClick={sharePortfolio}
+            className={`${shareButtonClass} hidden sm:inline-flex`}
+            aria-label="Share portfolio"
+          >
+            <i className="ri-share-line" aria-hidden="true"></i>
+            {shareStatus || "Share"}
+          </button>
           <a
             href={RESUME_DOWNLOAD_URL}
             target="_blank"
@@ -206,6 +261,15 @@ const Header = () => {
         </nav>
 
         <div className="border-t border-white/10 bg-black/10 px-5 py-4">
+          <button
+            type="button"
+            onClick={sharePortfolio}
+            className={`${shareButtonClass} mb-3 h-12 w-full`}
+            aria-label="Share portfolio"
+          >
+            <i className="ri-share-line" aria-hidden="true"></i>
+            {shareStatus || "Share portfolio"}
+          </button>
           <a
             href={RESUME_DOWNLOAD_URL}
             target="_blank"
@@ -242,6 +306,10 @@ const Header = () => {
           )}
         </div>
       </aside>
+
+      <span className="sr-only" role="status" aria-live="polite">
+        {shareStatus}
+      </span>
 
       {/* Backdrop */}
       {menuOpen && (
