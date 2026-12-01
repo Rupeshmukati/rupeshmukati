@@ -11,6 +11,7 @@ import Contact from "./Contact";
 import Footer from "./Footer";
 import { useSelector } from "react-redux";
 import BackgroundMotion from "../../components/BackgroundMotion";
+import PortfolioAssistant from "../../components/PortfolioAssistant";
 
 function Home() {
   const { portfolioData } = useSelector((state) => state.root);
@@ -33,6 +34,7 @@ function Home() {
           <Footer />
         </div>
       )}
+      {portfolioData && <PortfolioAssistant />}
     </div>
   );
 }

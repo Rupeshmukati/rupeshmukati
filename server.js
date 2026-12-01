@@ -1,23 +1,33 @@
 const express = require("express");
 const path = require("path");
+const cors = require("cors");
 
 if (process.env.NODE_ENV !== "production") {
   require("dotenv").config();
 }
 
 const app = express();
+app.set("trust proxy", 1);
 
 // DB
 require("./config/dbConfig");
 
 // Middleware
 app.use(express.json());
+app.use(
+  cors({
+    origin: process.env.ALLOWED_ORIGIN
+      ? process.env.ALLOWED_ORIGIN.split(",").map((origin) => origin.trim())
+      : true,
+  }),
+);
 
 // --- UPDATE: Sirf ek baar static folder define karein aur path.join use karein ---
 app.use("/uploads", express.static(path.join(__dirname, "uploads")));
 
 // API routes - Is line ko API call handle karne ke liye yahan hona chahiye
 app.use("/api/portfolio", require("./routes/portfolioRoute")); //
+app.use("/api/chat", require("./routes/chatRoute"));
 
 // Serve React build (PRODUCTION)
 if (process.env.NODE_ENV === "production") {

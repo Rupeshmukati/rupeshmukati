@@ -1,0 +1,50 @@
+{
+  "name": "Rupesh Mukati",
+  "assistantName": "Rupesh AI – Portfolio Assistant",
+  "personal": {
+    "location": "Dewas, Madhya Pradesh, India",
+    "availability": null
+  },
+  "resumeUrl": "https://drive.google.com/file/d/1Ye55oEhx-9CTO6In0bGnqfsUaKlzK91f/view?usp=sharing",
+  "services": [
+    "Full-stack web development",
+    "MERN and React development",
+    "Node.js API development",
+    "WordPress development",
+    "AI workflow automation",
+    "Generative AI applications",
+    "Custom AI chatbots"
+  ],
+  "courses": [
+    {
+      "title": "AI Automation & Workflow Engineering (n8n / Make)",
+      "category": "AI Automation & Integration"
+    },
+    {
+      "title": "Building Generative AI Applications with LLMs",
+      "category": "AI Engineering"
+    },
+    {
+      "title": "AI Agents & Multi-Step Workflow Development",
+      "category": "Agentic AI"
+    },
+    {
+      "title": "Advanced Prompt Engineering & AI-Driven Web Dev",
+      "category": "AI Productivity & Engineering"
+    },
+    {
+      "title": "Custom AI Chatbot & Knowledge Base Integration",
+      "category": "Conversational AI"
+    }
+  ],
+  "faq": [
+    {
+      "question": "What is your core technical stack and area of expertise?",
+      "answer": "Full-stack web engineering with JavaScript/TypeScript, React, Node.js, and modern frontend architectures."
+    },
+    {
+      "question": "Are you open to full-time remote roles and relocation?",
+      "answer": "Rupesh is actively exploring Senior Software Developer roles that are remote or hybrid."
+    }
+  ]
+}
