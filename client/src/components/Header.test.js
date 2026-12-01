@@ -37,7 +37,9 @@ test("shares the current portfolio URL with the native share sheet", async () =>
     text: "Check out my portfolio",
     url: window.location.href,
   });
-  await waitFor(() => expect(screen.getByRole("status")).toHaveTextContent("Shared!"));
+  await waitFor(() =>
+    expect(screen.getByRole("status")).toHaveTextContent("Share Profile"),
+  );
 });
 
 test("copies the current portfolio URL when native sharing is unavailable", async () => {

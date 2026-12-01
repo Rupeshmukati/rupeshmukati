@@ -58,7 +58,7 @@ const Header = () => {
           text: "Check out my portfolio",
           url,
         });
-        setShareStatus("Shared!");
+        setShareStatus("Share Profile");
         return;
       }
 
@@ -183,7 +183,7 @@ const Header = () => {
             aria-label="Share portfolio"
           >
             <i className="ri-share-line" aria-hidden="true"></i>
-            {shareStatus || "Share"}
+            {shareStatus || "Share Profile"}
           </button>
           <a
             href={RESUME_DOWNLOAD_URL}
