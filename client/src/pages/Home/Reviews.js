@@ -5,77 +5,77 @@ const reviews = [
   {
     name: "Ideata Analytics",
     role: "Product Team",
-    quote: "Presenting complex data analytics solutions in a simple, visually engaging way was our top priority. The clean UI structure and crisp typography make our platform look enterprise-ready.",
+    quote: "Our analytics platform now presents complex information in a clear, engaging format. The improved interface structure and typography help visitors understand our solutions faster and submit more relevant enquiries.",
   },
   {
     name: "Mangla Pumps",
     role: "Sales & Operations",
-    quote: "We needed a structured digital catalog where distributors and industrial buyers can easily filter pump specifications. The site is fast, practical, and easy to navigate.",
+    quote: "The new pump catalog is practical, organized, and easy to use across devices. Distributors and industrial buyers can compare specifications quickly, making product discussions and sales enquiries much more efficient.",
   },
   {
     name: "Rhythm Resitel (NRI)",
     role: "Marketing Desk",
-    quote: "Our NRI investment landing pages required high trust, clear ROI breakdowns, and smooth lead capture forms. The final execution elevated our digital campaigns significantly.",
+    quote: "The investment landing pages clearly communicate ROI and build confidence for NRI visitors. A smoother enquiry journey has helped our marketing campaigns generate more focused and qualified leads.",
   },
   {
     name: "SS Infinitus",
     role: "Project Management",
-    quote: "Real estate buyers judge a project by its online presentation first. The gallery layouts, floor plan previews, and mobile responsiveness turned out super polished.",
+    quote: "The polished galleries, floor-plan previews, and reliable mobile layouts make our properties easier to evaluate online. Project presentations are now clearer, and serious buyer enquiries come through with better context.",
   },
   {
     name: "Skin Life Clinic",
     role: "Clinic Director",
-    quote: "Aesthetic clinics need a calm, premium look online. The color palette, treatment breakdown pages, and WhatsApp consultation flow fit our brand perfectly.",
+    quote: "Our website feels calm, premium, and easy to navigate. Clear treatment pages and a simple consultation flow have made it easier for visitors to take the next step and contact the clinic.",
   },
   {
     name: "Wear Jiti",
     role: "Founder",
-    quote: "Fashion e-commerce depends heavily on visual appeal and fast mobile loading. Our product lookbooks and checkout journey work seamlessly across all screen sizes.",
+    quote: "The new mobile storefront loads quickly and presents the collection beautifully. A smoother browsing and checkout journey has helped customers explore products with confidence and complete purchases more easily.",
   },
   {
     name: "Nestin Store",
     role: "Store Operations",
-    quote: "Organizing a wide range of home and lifestyle products without cluttering the homepage was handled brilliantly. Our customers find what they need within seconds.",
+    quote: "Our wide product range now feels organized instead of overwhelming. Intuitive categories and search journeys help customers find suitable items faster, creating clearer paths to purchases and enquiries.",
   },
   {
     name: "Narayana Coaching - Indore",
     role: "Center Administration",
-    quote: "Parents and students look for quick course details, batch timings, and inquiry callbacks. The regional landing portal is lightweight, clear, and converts inquiries effectively.",
+    quote: "The regional portal presents course options, batch timings, and callback requests in a lightweight, approachable format. Parents and students can now find relevant information and enquire without confusion.",
   },
   {
     name: "Simcha Island",
     role: "Operations Team",
-    quote: "For an adventure and leisure destination, the website needed high energy and vibrant visuals. Visitors love exploring attractions and booking tickets online.",
+    quote: "Our destination website now captures the energy of the experience while staying easy to explore. Clear attraction information and a simple booking flow have encouraged more online ticket enquiries.",
   },
   {
     name: "Pacetronix",
     role: "Corporate Communications",
-    quote: "As a medical device manufacturer, precision and regulatory credibility are everything for us. Our corporate site communicates our engineering standards clearly.",
+    quote: "The website communicates our medical-device expertise with precision and credibility. Structured product pages make technical information easier to review and have brought in more informed business enquiries.",
   },
   {
     name: "MODN (New Zealand)",
     role: "Creative Lead",
-    quote: "Minimalist design with sharp attention to spacing and typography. The build matched our brand aesthetic down to the smallest UI detail.",
+    quote: "The final website is minimal, distinctive, and consistent with our brand. Thoughtful spacing, typography, and responsive layouts create an experience that feels refined across every screen.",
   },
   {
     name: "Flywheel Coworking (USA)",
     role: "Community Manager",
-    quote: "Our workspace members and prospective teams needed an intuitive way to explore membership plans and book tours. The site feels modern, welcoming, and responsive.",
+    quote: "Membership plans and tour options are now easy for prospective teams to compare. The modern, responsive experience provides a clear lead path and has encouraged more scheduled visits.",
   },
   {
     name: "IGS - Integrated Group Services (Australia)",
     role: "Operations Lead",
-    quote: "From initial wireframes to final deployment, the workflow was smooth and transparent. Our corporate service pages are well-structured and load reliably.",
+    quote: "The project moved smoothly from wireframes to a reliable, production-ready website. Well-structured service pages now explain our capabilities clearly and bring in more qualified enquiries.",
   },
   {
     name: "Executive Parking Inc (USA)",
     role: "Management Team",
-    quote: "We wanted a straightforward, authoritative web presence for our commercial parking management services. Everything was delivered on time with zero technical hiccups.",
+    quote: "The new web presence is direct, professional, and easy to trust. Clear service details and a prominent contact journey have made it simpler for commercial clients to understand and reach us.",
   },
   {
     name: "Cornerstone Custom Construction (USA)",
     role: "Project Director",
-    quote: "Showcasing custom home builds requires large, crisp project galleries that don't lag. The portfolio layout highlights our craftsmanship beautifully.",
+    quote: "The image-rich portfolio showcases our custom work with speed and clarity. Optimized galleries and concise project details give potential clients a strong understanding of our craftsmanship and services.",
   },
 ];
 
