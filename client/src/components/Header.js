@@ -21,6 +21,23 @@ const Header = () => {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  useEffect(() => {
+    if (!menuOpen) return undefined;
+
+    const handleEscape = (event) => {
+      if (event.key === "Escape") setMenuOpen(false);
+    };
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", handleEscape);
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", handleEscape);
+    };
+  }, [menuOpen]);
+
   const scrollToSection = (id) => {
     const section = document.getElementById(id);
     if (section) {
@@ -30,14 +47,14 @@ const Header = () => {
   };
 
   const menuItems = [
-    { id: "about", label: "About" },
-    { id: "experience", label: "Experience" },
-    { id: "projects", label: "Projects" },
-    { id: "why-choose", label: "Why Choose Me" },
-    { id: "reviews", label: "Reviews" },
-    { id: "courses", label: "Courses" },
-    { id: "faq", label: "FAQ" },
-    { id: "contact", label: "Contact" },
+    { id: "about", label: "About", icon: "ri-user-line" },
+    { id: "experience", label: "Experience", icon: "ri-briefcase-line" },
+    { id: "projects", label: "Projects", icon: "ri-folder-3-line" },
+    { id: "why-choose", label: "Why Choose Me", icon: "ri-award-line" },
+    { id: "reviews", label: "Reviews", icon: "ri-chat-quote-line" },
+    { id: "courses", label: "Courses", icon: "ri-graduation-cap-line" },
+    { id: "faq", label: "FAQ", icon: "ri-question-line" },
+    { id: "contact", label: "Contact", icon: "ri-mail-send-line" },
   ];
 
   return (
@@ -137,49 +154,101 @@ const Header = () => {
       {isSticky && <div className="h-[70px]"></div>}
 
       {/* Mobile Menu */}
-      <div
-        className={`fixed top-0 right-0 h-full w-[180px] bg-tertiary z-50 transform transition-transform duration-300
+      <aside
+        className={`mobile-navigation-sidebar fixed bottom-0 right-0 top-0 z-[60] flex w-[min(86vw,320px)] flex-col overflow-hidden border-l border-tertiary/20 bg-primary shadow-[-24px_0_70px_rgba(0,0,0,0.45)] transition-transform duration-300 ease-out lg:hidden
         ${menuOpen ? "translate-x-0" : "translate-x-full"}`}
+        aria-label="Mobile navigation"
+        aria-hidden={!menuOpen}
       >
-        {/* Close Button */}
-        <div className="flex justify-end p-4">
+        <div className="relative flex items-center justify-between border-b border-white/10 px-5 py-5">
+          <a
+            href="/"
+            aria-label="Rupesh Mukati - Web Developer"
+            onClick={() => setMenuOpen(false)}
+          >
+            <span className="text-base font-bold">
+              <span className="text-secondary">R</span>
+              <span className="text-white">K</span>
+              <span className="text-tertiary">M</span>
+            </span>
+          </a>
           <button
-            className="text-xl"
+            type="button"
+            className="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 text-xl text-white/75 transition hover:border-tertiary/50 hover:bg-tertiary/10 hover:text-tertiary"
             onClick={() => setMenuOpen(false)}
             aria-label="Close menu"
           >
-            <i className="ri-close-line hover:text-black"></i>
+            <i className="ri-close-line"></i>
           </button>
         </div>
 
-        {/* Mobile Menu Items */}
-        <div className="px-6 space-y-4">
-          {menuItems.map((item) => (
-            <button
-              key={item.id}
-              onClick={() => scrollToSection(item.id)}
-              className="block w-full text-left text-gray-900 hover:text-black hover:font-medium transition capitalize text-sm"
-              aria-label={`Go to ${item.label} section`}
-            >
-              {item.label}
-            </button>
-          ))}
+        <nav className="min-h-0 flex-1 overflow-y-auto px-4 py-5" aria-label="Portfolio sections">
+          <p className="mb-3 px-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-white/35">
+            Explore
+          </p>
+          <div className="space-y-1.5">
+            {menuItems.map((item) => (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => scrollToSection(item.id)}
+                className="group flex min-h-12 w-full items-center gap-3 rounded-xl px-3 text-left text-sm text-white/75 transition hover:bg-tertiary/10 hover:text-tertiary"
+                aria-label={`Go to ${item.label} section`}
+              >
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-white/[0.03] text-base text-tertiary transition group-hover:border-tertiary/30 group-hover:bg-tertiary/10">
+                  <i className={item.icon} aria-hidden="true"></i>
+                </span>
+                <span className="flex-1 font-medium">{item.label}</span>
+                <i className="ri-arrow-right-s-line text-lg text-white/25 transition group-hover:translate-x-0.5 group-hover:text-tertiary" aria-hidden="true"></i>
+              </button>
+            ))}
+          </div>
+        </nav>
+
+        <div className="border-t border-white/10 bg-black/10 px-5 py-4">
           <a
             href={RESUME_DOWNLOAD_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="block rounded-md border border-primary px-3 py-2 text-center text-sm font-semibold text-primary"
+            className="flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-secondary text-sm font-semibold text-white shadow-[0_10px_28px_rgba(249,115,22,0.18)] transition hover:bg-white hover:text-primary"
           >
+            <i className="ri-download-2-line text-lg" aria-hidden="true"></i>
             Download Resume
           </a>
+
+          {hasAnySocial && (
+            <div className="mt-4 flex items-center justify-center gap-2">
+              {whatsapp && (
+                <a href={whatsapp} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" className="mobile-sidebar-social">
+                  <i className="ri-whatsapp-line"></i>
+                </a>
+              )}
+              {linkedin && (
+                <a href={linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="mobile-sidebar-social">
+                  <i className="ri-linkedin-box-line"></i>
+                </a>
+              )}
+              {instagram && (
+                <a href={instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="mobile-sidebar-social">
+                  <i className="ri-instagram-line"></i>
+                </a>
+              )}
+              {emailid && (
+                <a href={`mailto:${emailid}`} aria-label="Email" className="mobile-sidebar-social">
+                  <i className="ri-mail-line"></i>
+                </a>
+              )}
+            </div>
+          )}
         </div>
-      </div>
+      </aside>
 
       {/* Backdrop */}
       {menuOpen && (
         <div
-          className="fixed inset-0 bg-black/50 z-40 lg:hidden"
+          className="fixed inset-0 z-[55] bg-[#020617]/75 backdrop-blur-sm lg:hidden"
           onClick={() => setMenuOpen(false)}
+          aria-hidden="true"
         ></div>
       )}
     </>
