@@ -70,6 +70,7 @@ function Contact() {
                 ]}
               >
                 <Input
+                  size="large"
                   autoComplete="name"
                   maxLength={120}
                   placeholder="Name"
@@ -89,6 +90,7 @@ function Contact() {
                 ]}
               >
                 <Input
+                  size="large"
                   autoComplete="email"
                   maxLength={254}
                   placeholder="you@example.com"
@@ -96,6 +98,7 @@ function Contact() {
               </Form.Item>
               <Form.Item label="Phone number (optional)" name="phone">
                 <Input
+                  size="large"
                   autoComplete="tel"
                   maxLength={30}
                   placeholder="Phone number"
@@ -104,6 +107,7 @@ function Contact() {
               <Form.Item label="I’m contacting you about" name="topic">
                 <Select
                   className="contact-topic-select"
+                  size="large"
                   allowClear
                   placeholder="Choose a topic (optional)"
                   options={[
@@ -131,6 +135,7 @@ function Contact() {
               ]}
             >
               <Input.TextArea
+                size="large"
                 rows={5}
                 maxLength={5000}
                 showCount
