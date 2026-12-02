@@ -32,6 +32,10 @@
   --gray: #9ca3af;
 }
 
+body {
+  background-color: var(--primary);
+}
+
 
 /* ===============================
    COLORS
