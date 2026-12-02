@@ -20,13 +20,14 @@
 
 - `openai`
 - `express-rate-limit`
+- `resend`
 
-Both are included in the existing root Node dependencies.
+All are included in the existing root Node dependencies.
 
 ## Local setup
 
 1. In the repository root, copy `.env.example` to `.env`.
-2. Keep the existing `MONGO_URL`, `EMAIL_USER`, and `EMAIL_PASS` values.
+2. Keep the existing `MONGO_URL` and set `RESEND_API_KEY` to a server-side Resend API key.
 3. Add a real server-side OpenAI API key:
 
 ```env
@@ -83,13 +84,14 @@ Add these to the existing Render web service:
 
 - `OPENAI_API_KEY` - real OpenAI API key.
 - `OPENAI_MODEL` - for example `gpt-4o-mini`.
+- `RESEND_API_KEY` - Resend API key used to deliver portfolio enquiry notifications.
 - `ALLOWED_ORIGIN` - optional; use `https://rupeshmukati.onrender.com` only if cross-origin configuration is required. The existing production Express and React build are normally same-origin, so `ALLOWED_ORIGIN` can be omitted.
+
+The enquiry notification currently uses Resend's `onboarding@resend.dev` test sender, which can only deliver to the email address associated with the Resend account. Verify a sending domain in Resend before changing to a different production sender or recipient.
 
 Keep existing values for:
 
 - `MONGO_URL`
-- `EMAIL_USER`
-- `EMAIL_PASS`
 - `EMAIL_TO` - optional notification recipient; defaults to `rupeshmukati0101@gmail.com`.
 - `PORT` if Render manages or sets it
 

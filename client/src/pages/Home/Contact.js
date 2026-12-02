@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Button, Form, Input, message, Select } from "antd";
+import { Alert, Button, Form, Input, Select } from "antd";
 import axios from "axios";
 import SectionTitle from "../../components/SectionTitle";
 import { useSelector } from "react-redux";
@@ -9,9 +9,11 @@ function Contact() {
   const { contact = {} } = portfolioData || {};
   const [form] = Form.useForm();
   const [submitting, setSubmitting] = useState(false);
+  const [submissionFeedback, setSubmissionFeedback] = useState(null);
 
   const onFinish = async (values) => {
     setSubmitting(true);
+    setSubmissionFeedback(null);
     try {
       const { topic, ...enquiry } = values;
       const response = await axios.post("/api/portfolio/add-enquiry", {
@@ -21,16 +23,24 @@ function Contact() {
           : enquiry.projectDetails,
       });
       if (!response.data.success) {
-        message.error(response.data.message || "Unable to send your enquiry");
+        setSubmissionFeedback({
+          type: "error",
+          message: response.data.message || "Unable to send your enquiry",
+        });
         return;
       }
 
-      message.success(response.data.message || "Your enquiry was sent");
       form.resetFields();
+      setSubmissionFeedback({
+        type: response.data.emailSent === false ? "warning" : "success",
+        message: response.data.message || "Your enquiry was sent",
+      });
     } catch (error) {
-      message.error(
-        error.response?.data?.message || "Unable to send your enquiry",
-      );
+      setSubmissionFeedback({
+        type: "error",
+        message:
+          error.response?.data?.message || "Unable to send your enquiry",
+      });
     } finally {
       setSubmitting(false);
     }
@@ -142,6 +152,15 @@ function Contact() {
                 placeholder="Tell me about your project or opportunity"
               />
             </Form.Item>
+            {submissionFeedback && (
+              <Alert
+                className="mt-4"
+                type={submissionFeedback.type}
+                showIcon
+                message={submissionFeedback.message}
+                role="status"
+              />
+            )}
             <div className="mt-5">
               <Button
                 type="primary"

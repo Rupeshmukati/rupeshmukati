@@ -1,14 +1,10 @@
 require("dotenv").config();
 const router = require("express").Router();
-const nodemailer = require("nodemailer");
+const { Resend } = require("resend");
 
-const transporter = nodemailer.createTransport({
-  service: "gmail",
-  auth: {
-    user: process.env.EMAIL_USER,
-    pass: process.env.EMAIL_PASS,
-  },
-});
+const resend = process.env.RESEND_API_KEY
+  ? new Resend(process.env.RESEND_API_KEY)
+  : null;
 
 const {
   Intro,
@@ -411,8 +407,6 @@ router.post("/admin-login", async (req, res) => {
 
 //* Add Enquiry
 router.post("/add-enquiry", async (req, res) => {
-  let enquirySaved = false;
-
   try {
     const { name, email, phone, projectDetails } = req.body;
 
@@ -424,54 +418,52 @@ router.post("/add-enquiry", async (req, res) => {
       projectDetails,
     });
     await newEnquiry.save();
-    enquirySaved = true;
 
-    const mailOptions = {
-      from: `"Portfolio Enquiry" <${process.env.EMAIL_USER}>`,
-      to: process.env.EMAIL_TO || "rupeshmukati0101@gmail.com",
-      replyTo: email,
-      subject: `🚀 New Project Enquiry from ${String(name).replace(/[\r\n]/g, " ")}`,
-      html: `
-        <div style="font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; max-width: 600px; margin: auto; border: 1px solid #e0e0e0; border-radius: 10px; overflow: hidden;">
-          <div style="background-color: #1a237e; color: white; padding: 20px; text-align: center;">
-            <h1 style="margin: 0; font-size: 24px;">New Enquiry Received</h1>
-            <p style="margin: 5px 0 0; opacity: 0.8;">Enquiry Form</p>
-          </div>
-          <div style="padding: 30px; background-color: #ffffff;">
-            <p style="color: #555; font-size: 16px;">Hello <b>Rupesh</b>, you have a new project enquiry from your portfolio website.</p>
-            <table style="width: 100%; border-collapse: collapse; margin: 20px 0;">
-              <tr><td style="padding: 10px 0; border-bottom: 1px solid #eee; color: #888;">Name</td><td style="padding: 10px 0; border-bottom: 1px solid #eee; font-weight: bold;">${escapeHtml(name)}</td></tr>
-              <tr><td style="padding: 10px 0; border-bottom: 1px solid #eee; color: #888;">Email</td><td style="padding: 10px 0; border-bottom: 1px solid #eee; color: #1a73e8;">${escapeHtml(email)}</td></tr>
-              <tr><td style="padding: 10px 0; border-bottom: 1px solid #eee; color: #888;">Phone</td><td style="padding: 10px 0; border-bottom: 1px solid #eee;">${escapeHtml(phone || "N/A")}</td></tr>
-            </table>
-            <div style="background-color: #f5f5f5; padding: 20px; border-left: 4px solid #1a237e;">
-              <h4 style="margin: 0 0 10px 0; color: #1a237e;">Project Details:</h4>
-              <p style="margin: 0; color: #444; line-height: 1.6;">${escapeHtml(projectDetails)}</p>
-            </div>
-            <div style="margin-top: 30px; text-align: center;">
-              <a href="mailto:${encodeURIComponent(String(email))}" style="background-color: #1a237e; color: white; padding: 12px 25px; text-decoration: none; border-radius: 5px; font-weight: bold; display: inline-block;">Reply to Client</a>
-            </div>
-          </div>
-          <div style="background-color: #f1f1f1; color: #888; padding: 15px; text-align: center; font-size: 12px;">
-            <p>© ${new Date().getFullYear()} Rupesh Mukati | Portfolio Enquiry</p>
-          </div>
-        </div>`,
-    };
+    let emailSent = true;
+    if (!resend) {
+      emailSent = false;
+      console.error("Enquiry email notification skipped: RESEND_API_KEY is missing");
+    } else {
+      try {
+        const { data, error } = await resend.emails.send({
+          from: "Portfolio Contact <onboarding@resend.dev>",
+          to: [process.env.EMAIL_TO || "rupeshmukati0101@gmail.com"],
+          replyTo: email,
+          subject: `New Portfolio Inquiry from ${String(name).replace(/[\r\n]/g, " ")}`,
+          html: `
+            <h3>New Inquiry Received</h3>
+            <p><strong>Name:</strong> ${escapeHtml(name)}</p>
+            <p><strong>Email:</strong> ${escapeHtml(email)}</p>
+            <p><strong>Phone:</strong> ${escapeHtml(phone || "N/A")}</p>
+            <p><strong>Message:</strong></p>
+            <p>${escapeHtml(projectDetails).replace(/\r?\n/g, "<br>")}</p>
+          `,
+        });
 
-    const info = await transporter.sendMail(mailOptions);
-    console.log("Enquiry email notification sent:", info.response);
+        if (error) {
+          emailSent = false;
+          console.error("Resend email notification failed:", error.message);
+        } else {
+          console.log("Enquiry email notification sent:", data?.id);
+        }
+      } catch (emailError) {
+        emailSent = false;
+        console.error("Resend email notification failed:", emailError.message);
+      }
+    }
 
     return res.status(200).send({
       success: true,
-      message: "Enquiry submitted successfully!",
+      emailSent,
+      message: emailSent
+        ? "Your enquiry was submitted successfully."
+        : "Your enquiry was saved, but the email notification could not be sent. Please contact me directly if you need a quick reply.",
     });
   } catch (error) {
-    console.error("Enquiry submission or email notification failed:", error);
-    return res.status(enquirySaved ? 502 : 500).send({
+    console.error("Enquiry submission failed:", error);
+    return res.status(500).send({
       success: false,
-      message: enquirySaved
-        ? "Your enquiry was received, but we couldn't send the email notification. Please contact me directly if needed."
-        : "We couldn't submit your enquiry. Please try again.",
+      message: "We couldn't submit your enquiry. Please try again.",
     });
   }
 });

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useSelector, useDispatch } from "react-redux";
-import { Form, Input, Button, Modal, message } from "antd";
+import { Alert, Form, Input, Button, Modal } from "antd";
 import axios from "axios";
 import { ShowLoading, HideLoading } from "../../redux/rootSlice";
 import { RESUME_DOWNLOAD_URL } from "../../resources/siteLinks";
@@ -12,23 +12,33 @@ function Introduction() {
   const { firstName, lastName, welcomeText, description, caption, image } =
     intro || {};
   const [open, setOpen] = useState(false);
+  const [submissionFeedback, setSubmissionFeedback] = useState(null);
 
   const onFinish = async (values) => {
     try {
+      setSubmissionFeedback(null);
       dispatch(ShowLoading());
       const response = await axios.post("/api/portfolio/add-enquiry", values);
 
       if (response.data.success) {
-        message.success(response.data.message);
-        setOpen(false);
+        setSubmissionFeedback({
+          type: response.data.emailSent === false ? "warning" : "success",
+          message: response.data.message || "Your enquiry was submitted.",
+        });
+        return;
       } else {
-        message.error(response.data.message);
+        setSubmissionFeedback({
+          type: "error",
+          message: response.data.message || "Unable to submit your enquiry",
+        });
       }
     } catch (error) {
-      message.error(
-        error.response?.data?.message ||
+      setSubmissionFeedback({
+        type: "error",
+        message:
+          error.response?.data?.message ||
           "Something went wrong while submitting enquiry",
-      );
+      });
     } finally {
       dispatch(HideLoading());
     }
@@ -68,7 +78,10 @@ function Introduction() {
 
           <div className="flex flex-wrap justify-center gap-3 md:justify-start">
             <button
-              onClick={() => setOpen(true)}
+              onClick={() => {
+                setSubmissionFeedback(null);
+                setOpen(true);
+              }}
               className="hover:bg-secondary border border-tertiary text-tertiary px-6 sm:px-10 py-2 sm:py-3 rounded-md text-sm sm:text-base"
             >
               Contact Me
@@ -145,6 +158,16 @@ function Introduction() {
           >
             <Input.TextArea rows={3} placeholder="Tell Us About Your Project" />
           </Form.Item>
+
+          {submissionFeedback && (
+            <Alert
+              className="mb-4"
+              type={submissionFeedback.type}
+              showIcon
+              message={submissionFeedback.message}
+              role="status"
+            />
+          )}
 
           <Form.Item className="mb-0 text-right">
             <Button type="primary" htmlType="submit" className="bg-primary">
