@@ -8,11 +8,6 @@ const transporter = nodemailer.createTransport({
     user: process.env.EMAIL_USER,
     pass: process.env.EMAIL_PASS,
   },
-  secure: false, // 👈 ADD THIS
-  tls: {
-    // Yeh line Render ke liye compulsory hai
-    rejectUnauthorized: false,
-  },
 });
 
 const {
@@ -416,6 +411,8 @@ router.post("/admin-login", async (req, res) => {
 
 //* Add Enquiry
 router.post("/add-enquiry", async (req, res) => {
+  let enquirySaved = false;
+
   try {
     const { name, email, phone, projectDetails } = req.body;
 
@@ -427,12 +424,11 @@ router.post("/add-enquiry", async (req, res) => {
       projectDetails,
     });
     await newEnquiry.save();
+    enquirySaved = true;
 
-    // 2. Email Notification (Non-blocking way)
-    // Hum yahan 'await' nahi laga rahe taaki user ko response turant mil jaye
     const mailOptions = {
       from: `"Portfolio Enquiry" <${process.env.EMAIL_USER}>`,
-      to: process.env.EMAIL_USER,
+      to: process.env.EMAIL_TO || "rupeshmukati0101@gmail.com",
       replyTo: email,
       subject: `🚀 New Project Enquiry from ${String(name).replace(/[\r\n]/g, " ")}`,
       html: `
@@ -462,25 +458,20 @@ router.post("/add-enquiry", async (req, res) => {
         </div>`,
     };
 
-    // Background mein mail bhej rahe hain
-    transporter.sendMail(mailOptions, (error, info) => {
-      if (error) {
-        console.log("Email background error:", error.message);
-      } else {
-        console.log("Email background success:", info.response);
-      }
-    });
+    const info = await transporter.sendMail(mailOptions);
+    console.log("Enquiry email notification sent:", info.response);
 
-    // 3. User ko Success Response turant bhejein
     return res.status(200).send({
       success: true,
       message: "Enquiry submitted successfully!",
     });
   } catch (error) {
-    console.log("Main Route Error:", error);
-    return res.status(500).send({
+    console.error("Enquiry submission or email notification failed:", error);
+    return res.status(enquirySaved ? 502 : 500).send({
       success: false,
-      message: "Something went wrong, but your data might be saved.",
+      message: enquirySaved
+        ? "Your enquiry was received, but we couldn't send the email notification. Please contact me directly if needed."
+        : "We couldn't submit your enquiry. Please try again.",
     });
   }
 });

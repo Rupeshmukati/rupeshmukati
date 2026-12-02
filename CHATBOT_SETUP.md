@@ -90,6 +90,7 @@ Keep existing values for:
 - `MONGO_URL`
 - `EMAIL_USER`
 - `EMAIL_PASS`
+- `EMAIL_TO` - optional notification recipient; defaults to `rupeshmukati0101@gmail.com`.
 - `PORT` if Render manages or sets it
 
 Do not commit `.env` or expose the OpenAI key to the frontend.

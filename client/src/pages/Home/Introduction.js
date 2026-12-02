@@ -25,7 +25,10 @@ function Introduction() {
         message.error(response.data.message);
       }
     } catch (error) {
-      message.error("Something went wrong while submitting enquiry");
+      message.error(
+        error.response?.data?.message ||
+          "Something went wrong while submitting enquiry",
+      );
     } finally {
       dispatch(HideLoading());
     }
