@@ -32,6 +32,14 @@ app.use("/api/chat", require("./routes/chatRoute"));
 // Serve React build (PRODUCTION)
 if (process.env.NODE_ENV === "production") {
   const buildPath = path.join(__dirname, "client", "build");
+
+  app.use((req, res, next) => {
+    if (req.path === "/" || req.path.endsWith(".html")) {
+      res.set("Cache-Control", "no-cache");
+    }
+    next();
+  });
+
   app.use(express.static(buildPath));
 
   // 🔥 FIXED ROUTE: Isse hamesha API routes ke NICHE rakhein
