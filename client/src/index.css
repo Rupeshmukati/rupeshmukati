@@ -320,6 +320,15 @@
   color: var(--primary);
 }
 
+.portfolio-assistant-toggle i {
+  transition: color 160ms ease, transform 160ms ease;
+}
+
+.portfolio-assistant-toggle:hover i {
+  transform: scale(1.08);
+  color: var(--primary);
+}
+
 .portfolio-assistant-toggle.is-open {
   background: var(--secondary);
   border-color: var(--secondary);
