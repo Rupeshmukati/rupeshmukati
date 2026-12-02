@@ -221,6 +221,22 @@
   color: rgba(255, 255, 255, 0.85);
 }
 
+.contact_section .ant-input:not(textarea),
+.contact_section .contact-topic-select.ant-select-single,
+.contact_section
+  .contact-topic-select.ant-select-single
+  .ant-select-selector {
+  box-sizing: border-box;
+  height: 40px !important;
+  min-height: 40px;
+}
+
+.contact_section
+  .contact-topic-select.ant-select-single
+  .ant-select-selector {
+  align-items: center;
+}
+
 .contact_section .ant-input,
 .contact_section .contact-topic-select .ant-select-selector {
   border-radius: 8px;
