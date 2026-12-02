@@ -221,6 +221,37 @@
   color: rgba(255, 255, 255, 0.85);
 }
 
+.contact_section .contact-topic-select.ant-select-single {
+  height: 50px;
+}
+
+.contact_section .contact-topic-select.ant-select-single .ant-select-selector {
+  height: 50px !important;
+  padding: 0 14px !important;
+  align-items: center;
+}
+
+.contact_section
+  .contact-topic-select.ant-select-single
+  .ant-select-selection-item,
+.contact_section
+  .contact-topic-select.ant-select-single
+  .ant-select-selection-placeholder {
+  line-height: 48px !important;
+}
+
+.contact_section .contact-topic-select.ant-select:not(.ant-select-disabled):hover
+  .ant-select-selector {
+  border-color: var(--tertiary);
+}
+
+.contact_section
+  .contact-topic-select.ant-select-focused
+  .ant-select-selector {
+  border-color: var(--tertiary) !important;
+  box-shadow: 0 0 0 2px rgba(84, 214, 187, 0.2) !important;
+}
+
 .contact-submit-button.ant-btn-primary {
   height: 42px;
   padding-inline: 18px;

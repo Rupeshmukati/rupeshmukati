@@ -103,6 +103,7 @@ function Contact() {
               </Form.Item>
               <Form.Item label="I’m contacting you about" name="topic">
                 <Select
+                  className="contact-topic-select"
                   allowClear
                   placeholder="Choose a topic (optional)"
                   options={[
