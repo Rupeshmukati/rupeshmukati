@@ -86,7 +86,10 @@ function AdminProjects() {
         "technologies",
         JSON.stringify(
           values.technologies
-            ? values.technologies.split(",").map((t) => t.trim())
+            ? values.technologies
+                .split(",")
+                .map((technology) => technology.trim())
+                .filter(Boolean)
             : [],
         ),
       );
@@ -194,6 +197,25 @@ function AdminProjects() {
             <p className="mb-3 inline-flex w-fit rounded-full bg-emerald-100 px-3 py-1 text-xs font-medium text-emerald-800">
               {item.category || DEFAULT_PROJECT_CATEGORY}
             </p>
+            <div className="mb-3 flex flex-wrap gap-2">
+              {item.technologies?.filter((technology) => technology.trim())
+                .length ? (
+                item.technologies
+                  .filter((technology) => technology.trim())
+                  .map((technology) => (
+                    <span
+                      key={technology}
+                      className="rounded-full bg-blue-50 px-2.5 py-1 text-xs text-blue-700"
+                    >
+                      {technology}
+                    </span>
+                  ))
+              ) : (
+                <span className="text-xs font-medium text-red-600">
+                  Technology stack missing
+                </span>
+              )}
+            </div>
             <div
               className={`flex h-40 items-center justify-center overflow-hidden rounded ${getProjectImageBackground(
                 item.image,
@@ -294,8 +316,26 @@ function AdminProjects() {
             <Input />
           </Form.Item>
 
-          <Form.Item name="technologies" label="Technologies (comma separated)">
-            <Input />
+          <Form.Item
+            name="technologies"
+            label="Technologies (comma separated)"
+            rules={[
+              {
+                required: true,
+                message: "Please enter the project technologies",
+              },
+              {
+                validator: (_, value) =>
+                  value?.split(",").some((technology) => technology.trim())
+                    ? Promise.resolve()
+                    : Promise.reject(
+                        new Error("Enter at least one technology"),
+                      ),
+              },
+            ]}
+            extra="Enter every technology used, separated by commas (for example: WordPress, PHP, MySQL)."
+          >
+            <Input placeholder="WordPress, PHP, MySQL" />
           </Form.Item>
 
           <div className="flex justify-end gap-3">

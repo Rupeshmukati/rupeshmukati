@@ -28,7 +28,15 @@ const projectsSchema = new mongoose.Schema({
   description: { type: String, required: true, trim: true },
   image: { type: String, required: false, trim: true, default: "" },
   link: { type: String, required: false, trim: true, default: "" },
-  technologies: { type: [String], required: true },
+  technologies: {
+    type: [String],
+    required: true,
+    validate: {
+      validator: (technologies) =>
+        technologies.some((technology) => technology.trim().length > 0),
+      message: "At least one technology must be specified",
+    },
+  },
   category: {
     type: String,
     enum: [

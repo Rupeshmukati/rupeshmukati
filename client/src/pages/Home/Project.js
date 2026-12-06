@@ -212,17 +212,23 @@ function Project() {
                       {item.description}
                     </p>
                   )}
-                  {item.technologies?.length > 0 && (
+                  {item.technologies?.some((technology) => technology.trim()) ? (
                     <div className="mb-4 flex flex-wrap gap-2">
-                      {item.technologies.slice(0, 3).map((technology) => (
-                        <span
-                          key={technology}
-                          className="rounded-full border border-tertiary/25 px-2.5 py-1 text-[11px] text-tertiary"
-                        >
-                          {technology}
-                        </span>
-                      ))}
+                      {item.technologies
+                        .filter((technology) => technology.trim())
+                        .map((technology) => (
+                          <span
+                            key={technology}
+                            className="rounded-full border border-tertiary/25 px-2.5 py-1 text-[11px] text-tertiary"
+                          >
+                            {technology}
+                          </span>
+                        ))}
                     </div>
+                  ) : (
+                    <p className="mb-4 text-xs text-white/50">
+                      Technology stack not specified
+                    </p>
                   )}
                   {item.link && (
                     <a
