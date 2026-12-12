@@ -115,11 +115,11 @@ const Header = () => {
         >
           {/* Logo */}
           <a href="/" aria-label="Rupesh Mukati - Web Developer">
-            <h2 className="flex items-center gap-2 text-lg font-bold m-0">
-              <span className="text-orange-500">R</span>
-              <span className="text-white">K</span>
-              <span className="text-emerald-400">M</span>
-            </h2>
+            <img
+              src="/logo.png"
+              alt="Rupesh Mukati"
+              className="h-12 w-auto object-contain"
+            />
           </a>
 
           {/* Desktop Navigation */}
@@ -221,11 +221,11 @@ const Header = () => {
             aria-label="Rupesh Mukati - Web Developer"
             onClick={() => setMenuOpen(false)}
           >
-            <span className="text-base font-bold">
-              <span className="text-secondary">R</span>
-              <span className="text-white">K</span>
-              <span className="text-tertiary">M</span>
-            </span>
+            <img
+              src="/logo.png"
+              alt="Rupesh Mukati"
+              className="h-10 w-auto object-contain"
+            />
           </a>
           <button
             type="button"
