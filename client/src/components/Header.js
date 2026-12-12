@@ -111,14 +111,14 @@ const Header = () => {
       >
         <div
           className={`max-w-[1350px] mx-auto sm:px-14 px-5 flex items-center justify-between transition-all duration-300
-          ${isSticky ? "py-3" : "md:py-4 sm:py-3 py-2"}`}
+          ${isSticky ? "py-3" : "md:py-3 sm:py-3 py-2"}`}
         >
           {/* Logo */}
           <a href="/" aria-label="Rupesh Mukati - Web Developer">
             <img
               src="/logo.png"
               alt="Rupesh Mukati"
-              className="h-12 w-auto object-contain"
+              className="h-10 w-auto object-contain"
             />
           </a>
 
@@ -206,7 +206,7 @@ const Header = () => {
       </header>
 
       {/* Spacer for sticky header */}
-      {isSticky && <div className="h-[70px]"></div>}
+      {isSticky && <div className="h-[64px]"></div>}
 
       {/* Mobile Menu */}
       <aside
@@ -224,7 +224,7 @@ const Header = () => {
             <img
               src="/logo.png"
               alt="Rupesh Mukati"
-              className="h-10 w-auto object-contain"
+              className="h-8 w-auto object-contain"
             />
           </a>
           <button
